@@ -86,37 +86,6 @@
 
 > **Design Note:** `ON DELETE RESTRICT` protects accounting traceability and prevents accidental loss of receipts or transactions tied to completed visits.
 
-### Table: doctor_schedules
-* id: INT, Primary Key, Auto Increment
-* doctor_id: INT, Foreign Key → doctors(id), Not Null, `ON DELETE CASCADE`
-* location_id: INT, Foreign Key → clinic_locations(id), Not Null, `ON DELETE CASCADE`
-* day_of_week: TINYINT, Not Null — (1 = Monday ... 7 = Sunday)
-* start_time: TIME, Not Null — Start of working shift
-* end_time: TIME, Not Null — End of working shift (`CHECK end_time > start_time`)
-
-> **Design Note:** Each doctor can define their own recurring weekly schedule so the portal only exposes genuinely bookable 1-hour slots to patients.
-
-### Table: doctor_unavailability
-* id: INT, Primary Key, Auto Increment
-* doctor_id: INT, Foreign Key → doctors(id), Not Null, `ON DELETE CASCADE`
-* start_datetime: DATETIME, Not Null — Start of vacation, leave, or ad-hoc block
-* end_datetime: DATETIME, Not Null — End of block (`CHECK end_datetime > start_datetime`)
-* reason: VARCHAR(255), Nullable — Internal reason (not visible to patients)
-
-> **Design Note:** Directly supports the doctor's *"Mark your unavailability"* user story by automatically excluding blocked intervals from available patient slots.
-
-### Table: prescriptions
-* id: INT, Primary Key, Auto Increment
-* appointment_id: INT, Foreign Key → appointments(id), Nullable, `ON DELETE SET NULL` — Can be tied to a specific appointment or exist independently (`NULL`, e.g., prescription renewal)
-* doctor_id: INT, Foreign Key → doctors(id), Not Null, `ON DELETE RESTRICT`
-* patient_id: INT, Foreign Key → patients(id), Not Null, `ON DELETE RESTRICT`
-* medication: VARCHAR(255), Not Null — Drug name or active ingredient
-* dosage: VARCHAR(255), Not Null — Dosage instructions
-* instructions: TEXT, Nullable — Additional guidance for the patient
-* issued_at: DATETIME, Not Null, Default CURRENT_TIMESTAMP
-
-> **Design Note:** Making `appointment_id` *nullable* provides flexibility to support both prescriptions issued during an appointment and standalone prescriptions created independently by a doctor.
-
 ---
 
 ## MongoDB Collection Design
