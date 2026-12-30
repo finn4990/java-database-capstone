@@ -23,12 +23,11 @@ window.onload = () => {
 };
 
 window.adminLoginHandler = async function adminLoginHandler() {
-  const usernameInput = document.getElementById("adminUsername") || document.getElementById("adminEmail");
-  const passwordInput = document.getElementById("adminPassword");
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
 
   const credentials = {
     username: usernameInput ? usernameInput.value.trim() : "",
-    email: usernameInput ? usernameInput.value.trim() : "",
     password: passwordInput ? passwordInput.value : ""
   };
 
@@ -59,8 +58,8 @@ window.adminLoginHandler = async function adminLoginHandler() {
 };
 
 window.doctorLoginHandler = async function doctorLoginHandler() {
-  const emailInput = document.getElementById("doctorEmail");
-  const passwordInput = document.getElementById("doctorPassword");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
 
   const credentials = {
     email: emailInput ? emailInput.value.trim() : "",

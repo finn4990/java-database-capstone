@@ -26,12 +26,12 @@ public class AppointmentController {
     }
 
     @GetMapping("/{date}/{patientName}/{token}")
-    public ResponseEntity> getAppointments(
+    public ResponseEntity<Map<String, Object>> getAppointments(
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
             @PathVariable String patientName,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "doctor");
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "doctor");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }
@@ -45,11 +45,11 @@ public class AppointmentController {
     }
 
     @PostMapping("/{token}")
-    public ResponseEntity> bookAppointment(
+    public ResponseEntity<Map<String, Object>> bookAppointment(
             @Valid @RequestBody Appointment appointment,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "patient");
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "patient");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }
@@ -82,11 +82,11 @@ public class AppointmentController {
     }
 
     @PutMapping("/{token}")
-    public ResponseEntity> updateAppointment(
+    public ResponseEntity<Map<String, Object>> updateAppointment(
             @Valid @RequestBody Appointment appointment,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "patient");
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "patient");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }
@@ -94,11 +94,11 @@ public class AppointmentController {
     }
 
     @DeleteMapping("/{id}/{token}")
-    public ResponseEntity> cancelAppointment(
+    public ResponseEntity<Map<String, Object>> cancelAppointment(
             @PathVariable Long id,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "patient");
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "patient");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }

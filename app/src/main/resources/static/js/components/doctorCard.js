@@ -1,41 +1,73 @@
-/*
-Import the overlay function for booking appointments from loggedPatient.js
+// doctorCard.js
+import { deleteDoctor } from "../services/doctorServices.js";
+import { getPatientData } from "../services/patientServices.js";
 
-  Import the deleteDoctor API function to remove doctors (admin role) from docotrServices.js
+export function createDoctorCard(doctor) {
+  const card = document.createElement("div");
+  card.classList.add("doctor-card");
 
-  Import function to fetch patient details (used during booking) from patientServices.js
+  const info = document.createElement("div");
+  info.classList.add("doctor-info");
 
-  Function to create and return a DOM element for a single doctor card
-    Create the main container for the doctor card
-    Retrieve the current user role from localStorage
-    Create a div to hold doctor information
-    Create and set the doctor’s name
-    Create and set the doctor's specialization
-    Create and set the doctor's email
-    Create and list available appointment times
-    Append all info elements to the doctor info container
-    Create a container for card action buttons
-    === ADMIN ROLE ACTIONS ===
-      Create a delete button
-      Add click handler for delete button
-     Get the admin token from localStorage
-        Call API to delete the doctor
-        Show result and remove card if successful
-      Add delete button to actions container
-   
-    === PATIENT (NOT LOGGED-IN) ROLE ACTIONS ===
-      Create a book now button
-      Alert patient to log in before booking
-      Add button to actions container
-  
-    === LOGGED-IN PATIENT ROLE ACTIONS === 
-      Create a book now button
-      Handle booking logic for logged-in patient   
-        Redirect if token not available
-        Fetch patient data with token
-        Show booking overlay UI with doctor and patient info
-      Add button to actions container
-   
-  Append doctor info and action buttons to the car
-  Return the complete doctor card element
-*/
+  const name = document.createElement("h3");
+  name.textContent = doctor.name;
+  info.appendChild(name);
+
+  const availableTimes = doctor.availableTimes || [];
+  [
+    `Specialty: ${doctor.specialty}`,
+    `Email: ${doctor.email}`,
+    `Available: ${availableTimes.join(", ") || "None"}`
+  ].forEach((text) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    info.appendChild(p);
+  });
+
+  const actions = document.createElement("div");
+  actions.classList.add("card-actions");
+
+  const role = localStorage.getItem("userRole");
+  if (role === "admin") {
+    actions.appendChild(createButton("Delete", () => handleDelete(doctor, card)));
+  } else if (role === "patient") {
+    actions.appendChild(createButton("Book Now", () => alert("Please log in before booking an appointment.")));
+  } else if (role === "loggedPatient") {
+    actions.appendChild(createButton("Book Now", (event) => handleBooking(event, doctor)));
+  }
+
+  card.append(info, actions);
+  return card;
+}
+
+function createButton(label, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+async function handleDelete(doctor, card) {
+  // The backend also removes the doctor's appointments
+  if (!confirm(`Delete ${doctor.name} and all their appointments?`)) return;
+
+  const { success, message } = await deleteDoctor(doctor.id, localStorage.getItem("token"));
+  alert(message);
+  if (success) card.remove();
+}
+
+async function handleBooking(event, doctor) {
+  const token = localStorage.getItem("token");
+  const patient = token ? await getPatientData(token) : null;
+  if (!patient) {
+    alert("Session expired. Please log in again.");
+    logoutPatient();
+    return;
+  }
+
+  // Loaded on demand: loggedPatient.js binds page listeners when evaluated,
+  // so a static import would run it on the admin and patient dashboards too.
+  const { showBookingOverlay } = await import("../loggedPatient.js");
+  showBookingOverlay(event, doctor, patient);
+}

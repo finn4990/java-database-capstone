@@ -1,6 +1,6 @@
 // doctorDashboard.js
 import { getAllAppointments } from "./services/appointmentRecordService.js";
-import { createPatientRow } from "./components/patientRecordRow.js";
+import { createPatientRow } from "./components/patientRows.js";
 
 function formatTodayISO() {
   return new Date().toISOString().split("T")[0];
@@ -80,7 +80,7 @@ export async function loadAppointments() {
         email: appointment.patientEmail ?? ""
       };
 
-      const row = createPatientRow(appointment, patient);
+      const row = createPatientRow(patient, appointment.id, appointment.doctorId);
       fragment.appendChild(row);
     });
 

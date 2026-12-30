@@ -52,7 +52,7 @@ public class Service {
         this.patientService = patientService;
     }
 
-    public ResponseEntity> validateToken(String token, String role) {
+    public ResponseEntity<Map<String, Object>> validateToken(String token, String role) {
         Map<String, Object> response = new HashMap<>();
         boolean valid = tokenService.validateToken(token, role);
         if (!valid) {
@@ -60,10 +60,14 @@ public class Service {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
         response.put("valid", true);
+        if ("doctor".equalsIgnoreCase(role)) {
+            Doctor doctor = doctorRepository.findByEmail(tokenService.extractEmail(token));
+            response.put("doctorId", doctor.getId());
+        }
         return ResponseEntity.ok(response);
     }
 
-    public ResponseEntity> validateAdmin(Admin receivedAdmin) {
+    public ResponseEntity<Map<String, Object>> validateAdmin(Admin receivedAdmin) {
         Map<String, Object> response = new HashMap<>();
         try {
             Admin admin = adminRepository.findByUsername(receivedAdmin.getUsername());
@@ -149,7 +153,7 @@ public class Service {
         return existing == null;
     }
 
-    public ResponseEntity> validatePatientLogin(Login login) {
+    public ResponseEntity<Map<String, Object>> validatePatientLogin(Login login) {
         Map<String, Object> response = new HashMap<>();
         try {
             Patient patient = patientRepository.findByEmail(login.getEmail());
@@ -169,7 +173,7 @@ public class Service {
         }
     }
 
-    public ResponseEntity> filterPatient(String condition, String name, String token) {
+    public ResponseEntity<Map<String, Object>> filterPatient(String condition, String name, String token) {
         Map<String, Object> response = new HashMap<>();
         try {
             String email = tokenService.extractEmail(token);

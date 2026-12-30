@@ -18,7 +18,7 @@ public class AdminController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity> adminLogin(@RequestBody Admin admin) {
+    public ResponseEntity<Map<String, Object>> adminLogin(@RequestBody Admin admin) {
         return service.validateAdmin(admin);
     }
 }

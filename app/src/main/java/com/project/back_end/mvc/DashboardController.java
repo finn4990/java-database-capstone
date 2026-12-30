@@ -19,7 +19,7 @@ public class DashboardController {
     @GetMapping("/adminDashboard/{token}")
     public String adminDashboard(@PathVariable String token) {
         var validationResult = service.validateToken(token, "admin");
-        if (validationResult == null || validationResult.hasError()) {
+        if (validationResult == null || !validationResult.getStatusCode().is2xxSuccessful()) {
             return "redirect:/";
         }
         return "admin/adminDashboard";
@@ -28,7 +28,7 @@ public class DashboardController {
     @GetMapping("/doctorDashboard/{token}")
     public String doctorDashboard(@PathVariable String token) {
         var validationResult = service.validateToken(token, "doctor");
-        if (validationResult == null || validationResult.hasError()) {
+        if (validationResult == null || !validationResult.getStatusCode().is2xxSuccessful()) {
             return "redirect:/";
         }
         return "doctor/doctorDashboard";

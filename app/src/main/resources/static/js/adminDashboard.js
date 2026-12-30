@@ -86,7 +86,7 @@ window.adminAddDoctor = async function adminAddDoctor() {
   const email = document.getElementById("doctorEmail")?.value.trim() || document.getElementById("email")?.value.trim() || "";
   const phone = document.getElementById("doctorPhone")?.value.trim() || document.getElementById("phone")?.value.trim() || "";
   const password = document.getElementById("doctorPassword")?.value || document.getElementById("password")?.value || "";
-  const specialization =
+  const specialty =
     document.getElementById("doctorSpecialty")?.value ||
     document.getElementById("specialization")?.value ||
     "";
@@ -102,12 +102,11 @@ window.adminAddDoctor = async function adminAddDoctor() {
   }
 
   const doctor = {
-    fullName,
     name: fullName,
     email,
     phone,
     password,
-    specialization,
+    specialty,
     availableTimes: checkedSlots
   };
 

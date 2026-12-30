@@ -11,7 +11,7 @@ export function openModal(type) {
                         <option value="dermatologist">Dermatologist</option>
                         <option value="neurologist">Neurologist</option>
                         <option value="pediatrician">Pediatrician</option>
-                        <option value="orthopedic">Orthopedic</option>
+                        <option value="orthopedist">Orthopedist</option>
                         <option value="gynecologist">Gynecologist</option>
                         <option value="psychiatrist">Psychiatrist</option>
                         <option value="dentist">Dentist</option>
@@ -25,7 +25,7 @@ export function openModal(type) {
         </select>
         <input type="email" id="doctorEmail" placeholder="Email" class="input-field">
         <input type="password" id="doctorPassword" placeholder="Password" class="input-field">
-        <input type="text" id="doctorPhone" placeholder="Mobile No." class="input-field">
+        <input type="text" id="doctorPhone" placeholder="Mobile No. (555-101-2020)" class="input-field">
         <div class="availability-container">
         <label class="availabilityLabel">Select Availability:</label>
           <div class="checkbox-group">
@@ -51,7 +51,7 @@ export function openModal(type) {
       <input type="text" id="name" placeholder="Name" class="input-field">
       <input type="email" id="email" placeholder="Email" class="input-field">
       <input type="password" id="password" placeholder="Password" class="input-field">
-      <input type="text" id="phone" placeholder="Phone" class="input-field">
+      <input type="text" id="phone" placeholder="Phone (555-101-2020)" class="input-field">
       <input type="text" id="address" placeholder="Address" class="input-field">
       <button class="dashboard-btn" id="signupBtn">Signup</button>
     `;

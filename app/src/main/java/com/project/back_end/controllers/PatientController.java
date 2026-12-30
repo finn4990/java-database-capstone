@@ -25,8 +25,8 @@ public class PatientController {
     }
 
     @GetMapping("/{token}")
-    public ResponseEntity> getPatient(@PathVariable String token) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "patient");
+    public ResponseEntity<Map<String, Object>> getPatient(@PathVariable String token) {
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "patient");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }
@@ -34,7 +34,7 @@ public class PatientController {
     }
 
     @PostMapping
-    public ResponseEntity> createPatient(@Valid @RequestBody Patient patient) {
+    public ResponseEntity<Map<String, Object>> createPatient(@Valid @RequestBody Patient patient) {
         Map<String, Object> response = new HashMap<>();
 
         if (!service.validatePatient(patient)) {
@@ -53,17 +53,17 @@ public class PatientController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity> login(@RequestBody Login login) {
+    public ResponseEntity<Map<String, Object>> login(@RequestBody Login login) {
         return service.validatePatientLogin(login);
     }
 
     @GetMapping("/{id}/{user}/{token}")
-    public ResponseEntity> getPatientAppointment(
+    public ResponseEntity<Map<String, Object>> getPatientAppointment(
             @PathVariable Long id,
             @PathVariable String user,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, user);
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, user);
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }
@@ -71,12 +71,12 @@ public class PatientController {
     }
 
     @GetMapping("/filter/{condition}/{name}/{token}")
-    public ResponseEntity> filterPatientAppointment(
+    public ResponseEntity<Map<String, Object>> filterPatientAppointment(
             @PathVariable String condition,
             @PathVariable String name,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "patient");
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "patient");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }

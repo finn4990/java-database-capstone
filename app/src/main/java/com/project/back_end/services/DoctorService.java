@@ -118,7 +118,7 @@ public class DoctorService {
         }
     }
 
-    public ResponseEntity> validateDoctor(Login login) {
+    public ResponseEntity<Map<String, Object>> validateDoctor(Login login) {
         Map<String, Object> response = new HashMap<>();
         try {
             Doctor doctor = doctorRepository.findByEmail(login.getEmail());

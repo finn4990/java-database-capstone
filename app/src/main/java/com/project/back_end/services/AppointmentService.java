@@ -59,7 +59,7 @@ public class AppointmentService {
     }
 
     @Transactional
-    public ResponseEntity> updateAppointment(Appointment appointment) {
+    public ResponseEntity<Map<String, Object>> updateAppointment(Appointment appointment) {
         Map<String, Object> response = new HashMap<>();
         try {
             if (appointment.getId() == null) {
@@ -95,13 +95,10 @@ public class AppointmentService {
 
             existing.setDoctor(doctor);
             existing.setAppointmentTime(appointment.getAppointmentTime());
-            if (appointment.getStatus() != null) {
-                existing.setStatus(appointment.getStatus());
-            }
+            existing.setStatus(appointment.getStatus());
 
-            Appointment updated = appointmentRepository.save(existing);
+            appointmentRepository.save(existing);
             response.put("message", "Appointment updated successfully.");
-            response.put("appointment", updated);
             return ResponseEntity.ok(response);
         } catch (Exception ex) {
             log.error("Error updating appointment", ex);
@@ -111,7 +108,7 @@ public class AppointmentService {
     }
 
     @Transactional
-    public ResponseEntity> cancelAppointment(Long id, String token) {
+    public ResponseEntity<Map<String, Object>> cancelAppointment(Long id, String token) {
         Map<String, Object> response = new HashMap<>();
         try {
             var existingOpt = appointmentRepository.findById(id);
@@ -174,7 +171,7 @@ public class AppointmentService {
     }
 
     @Transactional
-    public ResponseEntity> changeStatus(int status, long id) {
+    public ResponseEntity<Map<String, Object>> changeStatus(int status, long id) {
         Map<String, Object> response = new HashMap<>();
         try {
             if (!appointmentRepository.existsById(id)) {

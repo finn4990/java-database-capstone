@@ -29,16 +29,16 @@ public class PrescriptionController {
     }
 
     @PostMapping("/{token}")
-    public ResponseEntity> savePrescription(
+    public ResponseEntity<Map<String, Object>> savePrescription(
             @Valid @RequestBody Prescription prescription,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "doctor");
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "doctor");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }
 
-        ResponseEntity> saveResponse = prescriptionService.savePrescription(prescription);
+        ResponseEntity<Map<String, Object>> saveResponse = prescriptionService.savePrescription(prescription);
         if (saveResponse.getStatusCode().is2xxSuccessful() && prescription.getAppointmentId() != null) {
             appointmentService.changeStatus(1, prescription.getAppointmentId());
         }
@@ -46,11 +46,11 @@ public class PrescriptionController {
     }
 
     @GetMapping("/{appointmentId}/{token}")
-    public ResponseEntity> getPrescription(
+    public ResponseEntity<Map<String, Object>> getPrescription(
             @PathVariable Long appointmentId,
             @PathVariable String token
     ) {
-        ResponseEntity> tokenCheck = service.validateToken(token, "doctor");
+        ResponseEntity<Map<String, Object>> tokenCheck = service.validateToken(token, "doctor");
         if (!tokenCheck.getStatusCode().is2xxSuccessful()) {
             return tokenCheck;
         }

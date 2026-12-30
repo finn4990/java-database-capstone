@@ -7,7 +7,7 @@
   <title>Select Role</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="../assets/images/logo/Logo.png">
+  <link rel="icon" type="image/png" href="../assets/images/logo/logo.png">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -20,7 +20,7 @@
   <script src="../js/components/footer.js" defer></script>
 
   <!-- Page-Specific Module Logic -->
-  <script type="module" src="../js/pages/index.js" defer></script>
+  <script type="module" src="../js/services/index.js" defer></script>
 </head>
 <body>
   <div class="container">
@@ -33,9 +33,9 @@
         <h1>Select Your Role</h1>
 
         <div class="role-buttons" role="group" aria-label="Role selection">
-          <button type="button" id="admin-role-btn" class="role-btn" data-role="admin">Admin</button>
-          <button type="button" id="patient-role-btn" class="role-btn" data-role="patient">Patient</button>
-          <button type="button" id="doctor-role-btn" class="role-btn" data-role="doctor">Doctor</button>
+          <button type="button" id="adminLogin" class="role-btn" data-role="admin">Admin</button>
+          <button type="button" id="patientRole" class="role-btn" data-role="patient" onclick="selectRole('patient')">Patient</button>
+          <button type="button" id="doctorLogin" class="role-btn" data-role="doctor">Doctor</button>
         </div>
       </main>
 
@@ -45,9 +45,9 @@
   </div>
 
   <!-- Modal Overlay for Login / Dynamic Content -->
-  <div id="auth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
     <div class="modal-content">
-      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close modal">&times;</button>
+      <span class="close" id="closeModal" aria-label="Close modal">&times;</span>
       <div id="modal-body"></div>
     </div>
   </div>

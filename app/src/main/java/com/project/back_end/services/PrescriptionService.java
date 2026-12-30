@@ -23,7 +23,7 @@ public class PrescriptionService {
         this.prescriptionRepository = prescriptionRepository;
     }
 
-    public ResponseEntity> savePrescription(Prescription prescription) {
+    public ResponseEntity<Map<String, Object>> savePrescription(Prescription prescription) {
         Map<String, Object> response = new HashMap<>();
         try {
             if (prescription == null || prescription.getAppointmentId() == null) {
@@ -48,7 +48,7 @@ public class PrescriptionService {
         }
     }
 
-    public ResponseEntity> getPrescription(Long appointmentId) {
+    public ResponseEntity<Map<String, Object>> getPrescription(Long appointmentId) {
         Map<String, Object> response = new HashMap<>();
         try {
             List<Prescription> prescriptions = prescriptionRepository.findByAppointmentId(appointmentId);
